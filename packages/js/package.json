@@ -56,10 +56,10 @@
   },
   "scripts": {
     "clean": "rimraf ./dist",
-    "start:server": "http-server ./dist -p 4010",
-    "build": "pnpm run clean && NODE_ENV=production tsup && pnpm run post:build",
-    "build:umd": "webpack --config webpack.config.cjs",
-    "build:watch": "concurrently \"pnpm run tsup:watch\" \"pnpm run start:server\"",
+    "start:server": "node init && http-server ./dist -p 4010",
+    "build": "node init && pnpm run clean && NODE_ENV=production tsup && pnpm run post:build",
+    "build:umd": "node init && webpack --config webpack.config.cjs",
+    "build:watch": "node init && concurrently \"pnpm run tsup:watch\" \"pnpm run start:server\"",
     "tsup:watch": "tsup --watch && pnpm run post:build",
     "post:build": "node scripts/size-limit.mjs && pnpm run check-exports",
     "check-exports": "attw --pack .",
@@ -126,6 +126,8 @@
     "tailwind-merge": "^2.4.0"
   },
   "nx": {
-    "tags": ["package:public"]
+    "tags": [
+      "package:public"
+    ]
   }
 }

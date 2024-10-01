@@ -4,19 +4,19 @@
   "repository": "https://github.com/novuhq/novu",
   "description": "",
   "scripts": {
-    "start": "npm run build:watch",
+    "start": "node init && npm run build:watch",
     "prebuild": "rimraf dist",
     "lint": "eslint src",
     "lint:fix": "pnpm lint -- --fix",
-    "build": "npm run build:cjs && npm run build:esm && npm run build:umd && npm run build:types",
-    "build:cjs": "cross-env node_modules/.bin/tsc -p tsconfig.json",
-    "build:esm": "cross-env node_modules/.bin/tsc -p tsconfig.esm.json",
-    "build:esm:watch": "cross-env node_modules/.bin/tsc -p tsconfig.esm.json -w --preserveWatchOutput",
-    "build:umd": "webpack --config webpack.config.js",
-    "build:types": "tsc --declaration --emitDeclarationOnly --declarationMap --declarationDir dist/types -p tsconfig.json",
-    "build:watch": "npm run build:esm:watch",
+    "build": "node init && npm run build:cjs && npm run build:esm && npm run build:umd && npm run build:types",
+    "build:cjs": "node init && cross-env node_modules/.bin/tsc -p tsconfig.json",
+    "build:esm": "node init && cross-env node_modules/.bin/tsc -p tsconfig.esm.json",
+    "build:esm:watch": "node init && cross-env node_modules/.bin/tsc -p tsconfig.esm.json -w --preserveWatchOutput",
+    "build:umd": "node init && webpack --config webpack.config.js",
+    "build:types": "node init && tsc --declaration --emitDeclarationOnly --declarationMap --declarationDir dist/types -p tsconfig.json",
+    "build:watch": "node init && npm run build:esm:watch",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "build-storybook": "node init && storybook build",
     "test": "jest"
   },
   "author": "",
@@ -94,6 +94,8 @@
     "webfontloader": "^1.6.28"
   },
   "nx": {
-    "tags": ["package:public"]
+    "tags": [
+      "package:public"
+    ]
   }
 }

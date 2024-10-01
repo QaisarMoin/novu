@@ -10,12 +10,12 @@
   "keywords": [],
   "private": false,
   "scripts": {
-    "start": "npm run start:dev",
-    "start:dev": "npm run watch:build",
+    "start": "node init && npm run start:dev",
+    "start:dev": "node init && npm run watch:build",
     "prebuild": "rimraf build",
-    "build": "run-p build:*",
-    "build:main": "tsc -p tsconfig.json",
-    "build:module": "tsc -p tsconfig.module.json",
+    "build": "node init && run-p build:*",
+    "build:main": "node init && tsc -p tsconfig.json",
+    "build:module": "node init && tsc -p tsconfig.module.json",
     "fix": "run-s fix:*",
     "fix:prettier": "prettier \"src/**/*.ts\" --write",
     "lint:fix": "eslint src --fix",
@@ -74,6 +74,8 @@
     "singleQuote": true
   },
   "nx": {
-    "tags": ["package:public"]
+    "tags": [
+      "package:public"
+    ]
   }
 }

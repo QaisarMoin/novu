@@ -9,7 +9,7 @@
   },
   "scripts": {
     "prebuild": "rimraf dist",
-    "build": "vite build && vue-tsc --declaration --emitDeclarationOnly --declarationMap --declarationDir dist -p tsconfig.json",
+    "build": "node init && vite build && vue-tsc --declaration --emitDeclarationOnly --declarationMap --declarationDir dist -p tsconfig.json",
     "test": "jest --passWithNoTests",
     "lint": "echo \"No linting configured\""
   },
@@ -52,6 +52,8 @@
     ]
   },
   "nx": {
-    "tags": ["package:public"]
+    "tags": [
+      "package:public"
+    ]
   }
 }

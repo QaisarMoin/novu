@@ -11,9 +11,9 @@
     "dist"
   ],
   "scripts": {
-    "start": "npm run start:dev",
-    "start:dev": "npm run watch:build",
-    "build": "cross-env node_modules/.bin/tsc -p tsconfig.build.json",
+    "start": "node init && npm run start:dev",
+    "start:dev": "node init && npm run watch:build",
+    "build": "node init && cross-env node_modules/.bin/tsc -p tsconfig.build.json",
     "lint": "eslint src",
     "fix": "run-s fix:*",
     "fix:prettier": "prettier \"src/**/*.ts\" --write",
@@ -48,6 +48,8 @@
     "singleQuote": true
   },
   "nx": {
-    "tags": ["package:public"]
+    "tags": [
+      "package:public"
+    ]
   }
 }
